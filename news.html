@@ -282,18 +282,64 @@
     "@graph": [
       {
         "@type": "CollectionPage",
+        "@id": "https://sinso.us/news#page",
         "name": "Press & Recognition | Sinso",
         "url": "https://sinso.us/news",
-        "about": {"@id": "https://sinso.us/#organization"}
+        "description": "Third-party press coverage and awards for Sinso, including ECG printing coverage by insights4print.ceo and PRINTING United Alliance.",
+        "dateModified": "2026-12-02",
+        "about": {"@id": "https://sinso.us/#organization"},
+        "mainEntity": {"@id": "https://sinso.us/news#press-list"}
       },
       {
-        "@type": "Article",
-        "headline": "How dull substrates started a move towards ECG…",
-        "url": "https://www.insights4print.ceo/2026/10/how-dull-substrates-started-a-move-towards-ecg/",
-        "datePublished": "2026-10-17",
-        "author": {"@type": "Person", "name": "Eddy Hagen"},
-        "publisher": {"@type": "Organization", "name": "insights4print.ceo"},
-        "about": {"@id": "https://sinso.us/#organization"}
+        "@type": "ItemList",
+        "@id": "https://sinso.us/news#press-list",
+        "name": "Press coverage of Sinso",
+        "itemListOrder": "https://schema.org/ItemListOrderDescending",
+        "numberOfItems": 3,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "NewsArticle",
+              "@id": "https://sinso.us/news#printing-united-ppc-spotlight-2026",
+              "headline": "PPC Member Spotlight: Sinso's journey to Expanded Color Gamut printing",
+              "datePublished": "2026-11-17",
+              "url": "https://www.printing.org/content/2026/11/17/ppc-member-spotlight--miranda-yang-shares-sinso-s-journey-to-expanded-color-gamut-printing",
+              "publisher": {"@type": "Organization", "name": "PRINTING United Alliance", "url": "https://www.printing.org"},
+              "about": {"@id": "https://sinso.us/#organization"}
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "NewsArticle",
+              "@id": "https://sinso.us/news#insights4print-ecg-2026",
+              "headline": "How dull substrates started a move towards ECG printing at Sinso",
+              "datePublished": "2026-10-17",
+              "url": "https://www.insights4print.ceo/2026/10/how-dull-substrates-started-a-move-towards-ecg/",
+              "author": {"@type": "Person", "name": "Eddy Hagen"},
+              "publisher": {"@type": "Organization", "name": "insights4print.ceo", "url": "https://www.insights4print.ceo"},
+              "about": {"@id": "https://sinso.us/#organization"}
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "NewsArticle",
+              "@id": "https://sinso.us/news#jufair-ecg-2023",
+              "headline": "扩展色域印刷创新工艺助力新兆印刷实现商业突破",
+              "alternativeHeadline": "How Innovative ECG Printing Technology Helps Sinso Achieve Business Breakthroughs",
+              "inLanguage": "zh-CN",
+              "datePublished": "2023-10-05",
+              "url": "https://www.jufair.com/information/86516.html",
+              "publisher": {"@type": "Organization", "name": "Jufair（聚展网）", "url": "https://www.jufair.com"},
+              "about": {"@id": "https://sinso.us/#organization"}
+            }
+          }
+        ]
       }
     ]
   }
@@ -341,32 +387,41 @@
 
   <header style="margin-bottom: 48px;">
     <h1 style="font-family: var(--font-head); font-size: 2.4em; line-height: 1.15; margin: 0;">Press &amp; Recognition</h1>
+    <p class="card-tag-neutral" style="margin: 14px 0 0;">Last updated <time datetime="2026-12-02">December 2, 2026</time></p>
   </header>
 
-  <!-- insights4print article (most recent, featured) -->
-  <a href="https://www.insights4print.ceo/2026/10/how-dull-substrates-started-a-move-towards-ecg/" target="_blank" rel="noopener" class="card-featured">
-    <p class="card-tag">Coverage · insights4print.ceo · October 2026</p>
-    <h2 class="card-title-lg">How dull substrates started a move towards ECG printing at Sinso</h2>
-    <p class="card-desc">Print industry analyst Eddy Hagen on why Sinso moved to ECG after the shift to recycled board dulled print results, and how it tuned inks, ink sequence, and separations to recover color on problem substrates.</p>
+  <!-- PRINTING United Alliance PPC Member Spotlight (most recent, featured) -->
+  <div class="card-featured" id="printing-united-ppc-spotlight-2026">
+    <p class="card-tag">Recognition · PRINTING United Alliance · <time datetime="2026-11-17">November 2026</time></p>
+    <h2 class="card-title-lg">PPC Member Spotlight: Sinso's journey to Expanded Color Gamut printing</h2>
+    <p class="card-desc">PRINTING United Alliance, the main US printing trade association, spotlighted Sinso's move to seven-color Extended Color Gamut (ECG) printing on recycled packaging board. Sinso's Miranda Yang sits on its <a href="https://www.printing.org/library/standards/specifications-for-print-production/print-properties-committee" target="_blank" rel="noopener" style="color: var(--accent);">Print Properties Committee</a>, the member-only group behind G7, GRACoL and ECG 7-color targets. The feature builds on Eddy Hagen's October 2026 insights4print.ceo analysis.</p>
+    <a href="https://www.printing.org/content/2026/11/17/ppc-member-spotlight--miranda-yang-shares-sinso-s-journey-to-expanded-color-gamut-printing" target="_blank" rel="noopener" class="card-link" style="text-decoration: none;">Read article →</a>
+  </div>
+
+  <!-- insights4print article -->
+  <a href="https://www.insights4print.ceo/2026/10/how-dull-substrates-started-a-move-towards-ecg/" target="_blank" rel="noopener" class="card" id="insights4print-ecg-2026">
+    <p class="card-tag">Coverage · insights4print.ceo · <time datetime="2026-10-17">October 2026</time></p>
+    <h2 class="card-title">How dull substrates started a move towards ECG printing at Sinso</h2>
+    <p class="card-desc">In an October 2026 insights4print.ceo analysis, Eddy Hagen examines why Sinso moved to ECG after the shift to recycled board dulled print results, and how Sinso tuned inks, ink sequence, and separations to recover color on problem substrates.</p>
     <span class="card-link">Read article →</span>
   </a>
 
   <!-- Asian Print Awards -->
-  <div class="card">
-    <p class="card-tag">Award · Asian Print Awards · October 2026</p>
+  <div class="card" id="asian-print-awards-2026">
+    <p class="card-tag">Award · Asian Print Awards · <time datetime="2026-10">October 2026</time></p>
     <h2 class="card-title">Bronze, CTV Excellence category</h2>
     <img src="/images/press/apa-2026-bronze.jpg"
          alt="Framed Bronze Award certificate — 2026 Asian Print Awards, CTV Excellence category, Ningbo Sinso Printing Co., Ltd"
          loading="lazy"
          class="card-img">
-    <p class="card-desc">The Asian Print Awards have recognised the best in print production across Asia since 2001. Sinso received the Bronze in CTV Excellence — APTEC's standard for measuring expanded-colour-gamut accuracy against a verified target. Sinso is listed in the <a href="https://www.ctv-aptec.org/en/ctv-certified-printing-company/page/3/" target="_blank" rel="noopener" style="color: var(--accent);">CTV certified printing companies directory</a>.</p>
+    <p class="card-desc">In October 2026, Sinso received the Bronze in the CTV Excellence category at the Asian Print Awards, which have recognised the best in print production across Asia since 2001. CTV Excellence is APTEC's standard for measuring expanded-colour-gamut accuracy against a verified target. Sinso is listed in the <a href="https://www.ctv-aptec.org/en/ctv-certified-printing-company/page/3/" target="_blank" rel="noopener" style="color: var(--accent);">CTV certified printing companies directory</a>.</p>
   </div>
 
   <!-- Jufair Chinese-language article -->
-  <a href="https://www.jufair.com/information/86516.html" target="_blank" rel="noopener" class="card">
-    <p class="card-tag-neutral">Chinese-Language Coverage · Jufair（聚展网）· October 2023</p>
+  <a href="https://www.jufair.com/information/86516.html" target="_blank" rel="noopener" class="card" id="jufair-ecg-2023">
+    <p class="card-tag-neutral">Chinese-Language Coverage · Jufair（聚展网）· <time datetime="2023-10-05">October 2023</time></p>
     <h2 class="card-title">How Innovative ECG Printing Technology Helps Sinso Achieve Business Breakthroughs</h2>
-    <p class="card-desc">Tradeshow platform Jufair on how Sinso leveraged ECG technology and CGS ORIS color management to turn industry cost pressures into market growth — reducing spot-color expenses on short-run jobs and winning new business with eco-friendly recycled packaging.</p>
+    <p class="card-desc">In October 2023, tradeshow platform Jufair（聚展网）reported on how Sinso leveraged ECG technology and CGS ORIS color management to turn industry cost pressures into market growth — reducing spot-color expenses on short-run jobs and winning new business with eco-friendly recycled packaging.</p>
     <span class="card-link">Read article →</span>
   </a>
   <!-- TODO(Miranda): fill in additional entries from China team's list — include outlet, date, one-line English summary, and direct URL to original article (no redirects) -->
