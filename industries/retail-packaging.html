@@ -221,6 +221,11 @@
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
     .gallery-item:hover img { transform: scale(1.04); }
     .gallery-item[hidden] { display: none; }
+    .gallery-grid { grid-auto-flow: dense; }
+    .gallery-item--wide { grid-column: span 2; aspect-ratio: auto; position: relative; }
+    .gallery-item--wide::before { content: ""; display: block; padding-top: calc(66.6667% - 8px); }
+    .gallery-item--wide img { position: absolute; inset: 0; }
+    @media (max-width: 600px) { .gallery-item--wide { aspect-ratio: 3/2; } .gallery-item--wide::before { display: none; } }
 
     /* Filter chips */
     .gallery-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -450,58 +455,47 @@
 <section class="section">
   <div class="page-wrap">
     <div class="gallery-filters" role="group" aria-label="Filter by packaging format">
-      <button class="gallery-chip" data-filter="all" aria-pressed="true">All <span class="chip-count">40</span></button>
-      <button class="gallery-chip" data-filter="folding-carton" aria-pressed="false">Folding carton <span class="chip-count">9</span></button>
-      <button class="gallery-chip" data-filter="backer-card" aria-pressed="false">Backer card <span class="chip-count">6</span></button>
-      <button class="gallery-chip" data-filter="window-box" aria-pressed="false">Window box <span class="chip-count">6</span></button>
-      <button class="gallery-chip" data-filter="blister-card" aria-pressed="false">Blister card <span class="chip-count">5</span></button>
-      <button class="gallery-chip" data-filter="rigid-set-up-box" aria-pressed="false">Rigid set-up box <span class="chip-count">4</span></button>
+      <button class="gallery-chip" data-filter="all" aria-pressed="true">All <span class="chip-count">30</span></button>
+      <button class="gallery-chip" data-filter="folding-carton" aria-pressed="false">Folding carton <span class="chip-count">10</span></button>
+      <button class="gallery-chip" data-filter="backer-card" aria-pressed="false">Backer card <span class="chip-count">5</span></button>
+      <button class="gallery-chip" data-filter="window-box" aria-pressed="false">Window box <span class="chip-count">5</span></button>
+      <button class="gallery-chip" data-filter="blister-card" aria-pressed="false">Blister card <span class="chip-count">1</span></button>
+      <button class="gallery-chip" data-filter="rigid-set-up-box" aria-pressed="false">Rigid set-up box <span class="chip-count">2</span></button>
       <button class="gallery-chip" data-filter="insert-card" aria-pressed="false">Insert card <span class="chip-count">4</span></button>
-      <button class="gallery-chip" data-filter="display-tray---pdq" aria-pressed="false">Display tray / PDQ <span class="chip-count">3</span></button>
-      <button class="gallery-chip" data-filter="header-card" aria-pressed="false">Header card <span class="chip-count">2</span></button>
+      <button class="gallery-chip" data-filter="display-tray---pdq" aria-pressed="false">Display tray / PDQ <span class="chip-count">2</span></button>
       <button class="gallery-chip" data-filter="corrugated-mailer" aria-pressed="false">Corrugated mailer <span class="chip-count">1</span></button>
     </div>
-    <p class="gallery-count" aria-live="polite" aria-atomic="true">Showing 40 items</p>
+    <p class="gallery-count" aria-live="polite" aria-atomic="true">Showing 30 items</p>
     <div class="gallery-grid" id="gallery-retail">
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/consumer-box_001.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item gallery-item--wide" data-format="folding-carton"><img src="/images/gallery/retail/folding-carton_pet-holiday-countdowns_01.webp" alt="Holiday countdown boxes for dog toys, with divided tray, by Sinso" width="1600" height="1066" loading="lazy"></div>
+      <div class="gallery-item gallery-item--wide" data-format="folding-carton"><img src="/images/gallery/retail/folding-carton_pet-house-kits_01.webp" alt="Printed cartons for a cat scratcher house and a guinea pig house, by Sinso" width="1600" height="1066" loading="lazy"></div>
+      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_006.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/consumer-box_002.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/consumer-box_004.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/custom-box_small-folding-window_011.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_009.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_002.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/gift-box_premium-folding_031.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_003.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/gift-box_beautiful-small_043.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_004.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_010.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_014.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/consumer-box_001.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/gift-box_beautiful-cardboard-corporate_034.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/pet-box_001.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/gift-box_luxury-cardboard_066.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/retail/custom-box_custom-corrugated_009.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/retail/custom-box_custom-corrugated_010.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_001.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_beautiful-custom-drawer_001.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/cosmetic-box_pvc-durable-square-eye-shadows_001.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/cosmetic-box_recyclable-corrugated-makeup_008.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/food-box_white-corrugated-hot_008.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/gift-box_beautiful-cardboard-corporate_034.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/gift-box_luxury-cardboard_066.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/gift-box_luxury-corrugated-essential-oil_068.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/seasonal-box_custom-halloween-high-quality_004.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_006.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_009.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_010.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_011.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_014.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_beautiful-custom-drawer_001.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/consumer-box_004.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/consumer-box_005.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/custom-box_small-folding-window_011.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/gift-box_premium-folding_031.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/gift-box_beautiful-small_043.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/pet-box_001.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="blister-card"><img src="/images/gallery/retail/blister-card_002.webp" alt="Blister card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="blister-card"><img src="/images/gallery/retail/blister-card_006.webp" alt="Blister card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="blister-card"><img src="/images/gallery/retail/blister-card_007.webp" alt="Blister card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="blister-card"><img src="/images/gallery/retail/blister-card_008.webp" alt="Blister card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="blister-card"><img src="/images/gallery/retail/gift-box_battery_039.webp" alt="Blister card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="rigid-set-up-box"><img src="/images/gallery/retail/gift-box_folding-custom-drawer_002.webp" alt="Rigid set-up box packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="rigid-set-up-box"><img src="/images/gallery/retail/gift-box_creative-silver-foil_023.webp" alt="Rigid set-up box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="rigid-set-up-box"><img src="/images/gallery/retail/gift-box_luxury-cardboard-watch_049.webp" alt="Rigid set-up box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="rigid-set-up-box"><img src="/images/gallery/retail/gift-box_luxury-large-valentines_060.webp" alt="Rigid set-up box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_001.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_002.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_003.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_004.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/retail/custom-box_custom-corrugated_009.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/retail/custom-box_custom-corrugated_010.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/retail/custom-box_red-color-corrugated_013.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="header-card"><img src="/images/gallery/retail/header-card_001.webp" alt="Header card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="header-card"><img src="/images/gallery/retail/header-card_002.webp" alt="Header card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="corrugated-mailer"><img src="/images/gallery/retail/food-box_black-logo_019.webp" alt="Corrugated mailer packaging by Sinso" loading="lazy"></div>
     </div>
   </div>
