@@ -217,14 +217,26 @@
 
     /* Gallery */
     .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .gallery-item { border-radius: 10px; overflow: hidden; aspect-ratio: 3/4; background: #f0f2f4; }
+    .gallery-item { border-radius: 10px; overflow: hidden; aspect-ratio: 1/1; background: #f0f2f4; }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
     .gallery-item:hover img { transform: scale(1.04); }
     .gallery-item[hidden] { display: none; }
     .gallery-grid { grid-auto-flow: dense; }
     .gallery-item--wide { grid-column: span 2; aspect-ratio: auto; position: relative; }
-    .gallery-item--wide::before { content: ""; display: block; padding-top: calc(66.6667% - 8px); }
+    .gallery-item--wide::before { content: ""; display: block; padding-top: calc(50% - 6px); }
     .gallery-item--wide img { position: absolute; inset: 0; }
+
+    .gallery-item { cursor: zoom-in; }
+    .gallery-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .lb { position: fixed; inset: 0; z-index: 1000; background: rgba(10,14,22,0.92); display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .lb[hidden] { display: none; }
+    .lb img { max-width: min(1400px, 100%); max-height: 100%; object-fit: contain; border-radius: 6px; cursor: zoom-out; }
+    .lb button { position: absolute; background: rgba(255,255,255,0.12); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+    .lb button:hover { background: rgba(255,255,255,0.25); }
+    .lb-close { top: 16px; right: 16px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 600px) { .lb { padding: 12px; } .lb-prev, .lb-next { top: auto; bottom: 14px; transform: none; } }
     @media (max-width: 600px) { .gallery-item--wide { aspect-ratio: 3/2; } .gallery-item--wide::before { display: none; } }
 
     /* Filter chips */
@@ -239,7 +251,6 @@
     .gallery-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
     .chip-count { background: rgba(0,0,0,0.12); border-radius: 10px; padding: 1px 6px; font-size: 0.75em; }
     .gallery-chip[aria-pressed="true"] .chip-count { background: rgba(255,255,255,0.25); }
-    .gallery-count { font-size: 0.82rem; color: #6B7280; margin: 0 0 14px; }
 
     /* Sections */
     .section { padding: 72px 0; }
@@ -355,6 +366,14 @@
       .nav-dropdown:hover .nav-dropdown-menu { display: none; }
       .nav-dropdown.open .nav-dropdown-menu { display: block; }
       .nav-dropdown-menu a { padding: 10px 24px; font-size: 0.88rem; }
+      /* mobile menu fixes: solid panel, full width, desktop dropdown rules must not win */
+      .nav { background: #fff; }
+      .nav-links { margin-right: 0; background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .nav-links .nav-dropdown { display: block; width: 100%; }
+      .nav-links .nav-dropdown-btn { padding: 12px 24px; width: 100%; justify-content: flex-start; font-size: 0.95rem; opacity: 0.8; border-bottom: 1px solid var(--border); }
+      .nav-links .nav-dropdown-menu { position: static; transform: none; left: auto; box-shadow: none; border: none; border-radius: 0; padding: 4px 0 4px 24px; background: var(--bg-soft); min-width: 0; }
+      .nav-links .nav-dropdown:hover .nav-dropdown-menu { display: none; }
+      .nav-links .nav-dropdown.open .nav-dropdown-menu { display: block; }
     }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -438,16 +457,18 @@
 <!-- ═══════════ LOGO STRIP ════════════════════════════════ -->
 <div class="logo-strip">
   <div class="logo-strip-inner">
-    <img src="/images/logos/walmart.png"   alt="Walmart"   class="logo-strip-img" style="height:47px">
-    <img src="/images/logos/target.svg"    alt="Target"    class="logo-strip-img">
-    <img src="/images/logos/best-buy.svg"  alt="Best Buy"  class="logo-strip-img">
+    <img src="/images/logos/walmart.png" alt="Walmart" class="logo-strip-img" style="height:47px">
+    <img src="/images/logos/target.svg" alt="Target" class="logo-strip-img">
+    <img src="/images/logos/best-buy.svg" alt="Best Buy" class="logo-strip-img" style="height:43px">
     <img src="/images/logos/walgreens.png" alt="Walgreens" class="logo-strip-img">
-    <img src="/images/logos/duracell.svg"  alt="Duracell"  class="logo-strip-img">
-    <img src="/images/logos/Ikea.png"      alt="IKEA"      class="logo-strip-img">
-    <img src="/images/logos/petco.png"     alt="Petco"     class="logo-strip-img">
-    <img src="/images/logos/Wilko.png"     alt="Wilko"     class="logo-strip-img" style="height:25px">
-    <img src="/images/logos/cvs.svg"       alt="CVS"       class="logo-strip-img" style="height:47px">
-    <img src="/images/logos/philips.svg"   alt="Philips"   class="logo-strip-img">
+    <img src="/images/logos/cvs-pharmacy.svg" alt="CVS" class="logo-strip-img" style="height:26px">
+    <img src="/images/logos/petco.png" alt="Petco" class="logo-strip-img">
+    <img src="/images/logos/duracell.svg" alt="Duracell" class="logo-strip-img">
+    <img src="/images/logos/Ikea.png" alt="IKEA" class="logo-strip-img">
+    <img src="/images/logos/tesco.svg" alt="Tesco" class="logo-strip-img" style="height:29px">
+    <img src="/images/logos/coop.svg" alt="Coop" class="logo-strip-img" style="height:29px">
+    <img src="/images/logos/Wilko.png" alt="Wilko" class="logo-strip-img" style="height:25px">
+    <img src="/images/logos/philips.svg" alt="Philips" class="logo-strip-img">
   </div>
 </div>
 
@@ -455,17 +476,15 @@
 <section class="section">
   <div class="page-wrap">
     <div class="gallery-filters" role="group" aria-label="Filter by packaging format">
-      <button class="gallery-chip" data-filter="all" aria-pressed="true">All <span class="chip-count">35</span></button>
-      <button class="gallery-chip" data-filter="folding-carton" aria-pressed="false">Folding carton <span class="chip-count">10</span></button>
+      <button class="gallery-chip" data-filter="all" aria-pressed="true">All <span class="chip-count">30</span></button>
+      <button class="gallery-chip" data-filter="folding-carton" aria-pressed="false">Folding carton <span class="chip-count">7</span></button>
       <button class="gallery-chip" data-filter="backer-card" aria-pressed="false">Backer card <span class="chip-count">7</span></button>
-      <button class="gallery-chip" data-filter="window-box" aria-pressed="false">Window box <span class="chip-count">5</span></button>
-      <button class="gallery-chip" data-filter="blister-card" aria-pressed="false">Blister card <span class="chip-count">4</span></button>
+      <button class="gallery-chip" data-filter="window-box" aria-pressed="false">Window box <span class="chip-count">6</span></button>
+      <button class="gallery-chip" data-filter="blister-card" aria-pressed="false">Blister card <span class="chip-count">1</span></button>
       <button class="gallery-chip" data-filter="rigid-set-up-box" aria-pressed="false">Rigid set-up box <span class="chip-count">2</span></button>
-      <button class="gallery-chip" data-filter="insert-card" aria-pressed="false">Insert card <span class="chip-count">4</span></button>
-      <button class="gallery-chip" data-filter="display-tray---pdq" aria-pressed="false">Display tray / PDQ <span class="chip-count">2</span></button>
-      <button class="gallery-chip" data-filter="corrugated-mailer" aria-pressed="false">Corrugated mailer <span class="chip-count">1</span></button>
+      <button class="gallery-chip" data-filter="insert-card" aria-pressed="false">Insert card <span class="chip-count">3</span></button>
+      <button class="gallery-chip" data-filter="display-tray---pdq" aria-pressed="false">Display tray / PDQ <span class="chip-count">4</span></button>
     </div>
-    <p class="gallery-count" aria-live="polite" aria-atomic="true">Showing 35 items</p>
     <div class="gallery-grid" id="gallery-retail">
       <div class="gallery-item gallery-item--wide" data-format="folding-carton"><img src="/images/gallery/retail/folding-carton_pet-holiday-countdowns_01.webp" alt="Holiday countdown boxes for dog toys, with divided tray, by Sinso" width="1600" height="1066" loading="lazy"></div>
       <div class="gallery-item gallery-item--wide" data-format="folding-carton"><img src="/images/gallery/retail/folding-carton_pet-house-kits_01.webp" alt="Printed cartons for a cat scratcher house and a guinea pig house, by Sinso" width="1600" height="1066" loading="lazy"></div>
@@ -476,41 +495,66 @@
       <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_009.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_002.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/gift-box_premium-folding_031.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_003.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_air-freshener-refills_01.webp" alt="Die-cut backer cards for air freshener refills in five scents, by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_air-freshener-single_02.webp" alt="Teal die-cut backer card for air freshener refills, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/retail/display-tray_insect-trap-refills_01.webp" alt="Corrugated counter display with cut-out front and kraft interior, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/window-box_spritz-party-banners_01.webp" alt="Hang-tab party banner boxes with die-cut windows and polka-dot print, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/folding-carton_microfiber-sheet-set_01.webp" alt="White bedding carton with lavender label panel, by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/gift-box_beautiful-small_043.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_004.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_010.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_014.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_battery-cards_01.webp" alt="Black battery backer cards with hang slots and die-cut windows, by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/consumer-box_001.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/gift-box_beautiful-cardboard-corporate_034.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="window-box"><img src="/images/gallery/retail/pet-box_001.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/gift-box_luxury-cardboard_066.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/retail/custom-box_custom-corrugated_009.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/retail/custom-box_custom-corrugated_010.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/retail/food-box_black-logo_019.webp" alt="Corrugated mailer packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="insert-card"><img src="/images/gallery/retail/insert-card_001.webp" alt="Insert card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/retail/backer-card_beautiful-custom-drawer_001.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="blister-card"><img src="/images/gallery/retail/blister-card_battery-trio_01.webp" alt="Three battery blister cards in coordinated colors, by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="blister-card"><img src="/images/gallery/retail/blister-card_battery-front-back_02.webp" alt="Battery blister card shown front and back, by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="blister-card"><img src="/images/gallery/retail/blister-card_battery-dark-copper_03.webp" alt="Dark battery blister card with copper circuit graphics, by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/cosmetic-box_pvc-durable-square-eye-shadows_001.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/cosmetic-box_recyclable-corrugated-makeup_008.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/food-box_white-corrugated-hot_008.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/retail/gift-box_luxury-corrugated-essential-oil_068.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="blister-card"><img src="/images/gallery/retail/blister-card_008.webp" alt="Blister card packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="rigid-set-up-box"><img src="/images/gallery/retail/gift-box_folding-custom-drawer_002.webp" alt="Rigid set-up box packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="rigid-set-up-box"><img src="/images/gallery/retail/gift-box_creative-silver-foil_023.webp" alt="Rigid set-up box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="corrugated-mailer"><img src="/images/gallery/retail/food-box_black-logo_019.webp" alt="Corrugated mailer packaging by Sinso" loading="lazy"></div>
     </div>
   </div>
 </section>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-prev" aria-label="Previous photo">&#8249;</button>
+  <img alt="">
+  <button class="lb-next" aria-label="Next photo">&#8250;</button>
+</div>
 <script>
 (function() {
   var chips = document.querySelectorAll('.gallery-chip');
   var items = document.querySelectorAll('#gallery-retail .gallery-item');
-  var countEl = document.querySelector('.gallery-count');
+
+  /* Lightbox: click or Enter on a tile opens the full photo; arrows/Esc to navigate */
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), cur = -1, lastFocus = null;
+  function visible() { return Array.prototype.filter.call(items, function(i) { return !i.hidden; }); }
+  function show(i) {
+    var v = visible(); if (!v.length) return;
+    cur = (i + v.length) % v.length;
+    var img = v[cur].querySelector('img');
+    lbImg.src = img.src; lbImg.alt = img.alt;
+  }
+  function openLb(item) { lastFocus = item; lb.hidden = false; document.body.style.overflow = 'hidden'; show(visible().indexOf(item)); lb.querySelector('.lb-close').focus(); }
+  function closeLb() { lb.hidden = true; lbImg.src = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  items.forEach(function(item) {
+    item.tabIndex = 0; item.setAttribute('role', 'button'); item.setAttribute('aria-label', 'View larger: ' + item.querySelector('img').alt);
+    item.addEventListener('click', function() { openLb(item); });
+    item.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(item); } });
+  });
+  lb.addEventListener('click', function(e) { if (e.target === lb || e.target === lbImg) closeLb(); });
+  lb.querySelector('.lb-close').addEventListener('click', closeLb);
+  lb.querySelector('.lb-prev').addEventListener('click', function() { show(cur - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function() { show(cur + 1); });
+  document.addEventListener('keydown', function(e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);
+  });
 
   function applyFilter(filter) {
     var n = 0;
@@ -519,7 +563,6 @@
       item.hidden = !show;
       if (show) n++;
     });
-    countEl.textContent = filter === 'all' ? 'Showing ' + n + ' items' : 'Showing ' + n + ' items · ' + filter.replace(/-/g, ' ');
     chips.forEach(function(c) {
       c.setAttribute('aria-pressed', c.dataset.filter === filter ? 'true' : 'false');
     });
@@ -533,7 +576,8 @@
   });
 
   var init = new URL(location.href).searchParams.get('filter');
-  if (init) applyFilter(init);
+  var valid = Array.prototype.some.call(chips, function(c) { return c.dataset.filter === init; });
+  if (init && valid) applyFilter(init);
 })();
 </script>
 

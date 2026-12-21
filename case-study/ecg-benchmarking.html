@@ -128,6 +128,14 @@
       .nav-dropdown:hover .nav-dropdown-menu { display: none; }
       .nav-dropdown.open .nav-dropdown-menu { display: block; }
       .nav-dropdown-menu a { padding: 10px 24px; font-size: 0.88rem; }
+      /* mobile menu fixes: solid panel, full width, desktop dropdown rules must not win */
+      .nav { background: #fff; }
+      .nav-links { margin-right: 0; background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .nav-links .nav-dropdown { display: block; width: 100%; }
+      .nav-links .nav-dropdown-btn { padding: 12px 24px; width: 100%; justify-content: flex-start; font-size: 0.95rem; opacity: 0.8; border-bottom: 1px solid var(--border); }
+      .nav-links .nav-dropdown-menu { position: static; transform: none; left: auto; box-shadow: none; border: none; border-radius: 0; padding: 4px 0 4px 24px; background: var(--bg-soft); min-width: 0; }
+      .nav-links .nav-dropdown:hover .nav-dropdown-menu { display: none; }
+      .nav-links .nav-dropdown.open .nav-dropdown-menu { display: block; }
     }
   </style>
 

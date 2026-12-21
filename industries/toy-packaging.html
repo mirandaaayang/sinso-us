@@ -199,7 +199,7 @@
     }
     .gallery-item {
       border-radius: 8px; overflow: hidden;
-      aspect-ratio: 3/4; background: #f0f2f4;
+      aspect-ratio: 1/1; background: #f0f2f4;
     }
     .gallery-item img {
       width: 100%; height: 100%; object-fit: cover; display: block;
@@ -209,8 +209,20 @@
     .gallery-item[hidden] { display: none; }
     .gallery-grid { grid-auto-flow: dense; }
     .gallery-item--wide { grid-column: span 2; aspect-ratio: auto; position: relative; }
-    .gallery-item--wide::before { content: ""; display: block; padding-top: calc(66.6667% - 6.667px); }
+    .gallery-item--wide::before { content: ""; display: block; padding-top: calc(50% - 5px); }
     .gallery-item--wide img { position: absolute; inset: 0; }
+
+    .gallery-item { cursor: zoom-in; }
+    .gallery-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .lb { position: fixed; inset: 0; z-index: 1000; background: rgba(10,14,22,0.92); display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .lb[hidden] { display: none; }
+    .lb img { max-width: min(1400px, 100%); max-height: 100%; object-fit: contain; border-radius: 6px; cursor: zoom-out; }
+    .lb button { position: absolute; background: rgba(255,255,255,0.12); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+    .lb button:hover { background: rgba(255,255,255,0.25); }
+    .lb-close { top: 16px; right: 16px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 600px) { .lb { padding: 12px; } .lb-prev, .lb-next { top: auto; bottom: 14px; transform: none; } }
     @media (max-width: 600px) { .gallery-item--wide { aspect-ratio: 3/2; } .gallery-item--wide::before { display: none; } }
     @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 600px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
@@ -227,7 +239,6 @@
     .gallery-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
     .chip-count { background: rgba(0,0,0,0.12); border-radius: 10px; padding: 1px 6px; font-size: 0.75em; }
     .gallery-chip[aria-pressed="true"] .chip-count { background: rgba(255,255,255,0.25); }
-    .gallery-count { font-size: 0.82rem; color: #6B7280; margin: 0 0 14px; }
 
     /* Needs grid */
     .needs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
@@ -335,6 +346,14 @@
       .nav-dropdown:hover .nav-dropdown-menu { display: none; }
       .nav-dropdown.open .nav-dropdown-menu { display: block; }
       .nav-dropdown-menu a { padding: 10px 24px; font-size: 0.88rem; }
+      /* mobile menu fixes: solid panel, full width, desktop dropdown rules must not win */
+      .nav { background: #fff; }
+      .nav-links { margin-right: 0; background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .nav-links .nav-dropdown { display: block; width: 100%; }
+      .nav-links .nav-dropdown-btn { padding: 12px 24px; width: 100%; justify-content: flex-start; font-size: 0.95rem; opacity: 0.8; border-bottom: 1px solid var(--border); }
+      .nav-links .nav-dropdown-menu { position: static; transform: none; left: auto; box-shadow: none; border: none; border-radius: 0; padding: 4px 0 4px 24px; background: var(--bg-soft); min-width: 0; }
+      .nav-links .nav-dropdown:hover .nav-dropdown-menu { display: none; }
+      .nav-links .nav-dropdown.open .nav-dropdown-menu { display: block; }
     }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -418,12 +437,18 @@
 <!-- ═══════════ LOGO STRIP ════════════════════════════════ -->
 <div class="logo-strip">
   <div class="logo-strip-inner">
-    <img src="/images/logos/disney.png"      alt="Disney"      class="logo-strip-img">
-    <img src="/images/logos/lovevery.svg"    alt="Lovevery"    class="logo-strip-img">
-    <img src="/images/logos/hape.png"        alt="Hape"        class="logo-strip-img logo-strip-img--square">
-    <img src="/images/logos/target.svg"      alt="Target"      class="logo-strip-img logo-strip-img--square">
-    <img src="/images/logos/john-lewis.svg"  alt="John Lewis"  class="logo-strip-img">
-    <img src="/images/logos/morrisons.svg"   alt="Morrisons"   class="logo-strip-img">
+    <img src="/images/logos/disney.png" alt="Disney" class="logo-strip-img">
+    <img src="/images/logos/lego.svg" alt="LEGO" class="logo-strip-img logo-strip-img--square">
+    <img src="/images/logos/hape.png" alt="Hape" class="logo-strip-img logo-strip-img--square">
+    <img src="/images/logos/lovevery.svg" alt="Lovevery" class="logo-strip-img">
+    <img src="/images/logos/crayola.svg" alt="Crayola" class="logo-strip-img">
+    <img src="/images/logos/chronicle-books.png" alt="Chronicle Books" class="logo-strip-img">
+    <img src="/images/logos/galison.png" alt="Galison" class="logo-strip-img">
+    <img src="/images/logos/target.svg" alt="Target" class="logo-strip-img">
+    <img src="/images/logos/sainsburys.svg" alt="Sainsbury's" class="logo-strip-img">
+    <img src="/images/logos/morrisons.svg" alt="Morrisons" class="logo-strip-img">
+    <img src="/images/logos/Ikea.png" alt="IKEA" class="logo-strip-img">
+    <img src="/images/logos/john-lewis.svg" alt="John Lewis" class="logo-strip-img">
   </div>
 </div>
 
@@ -501,43 +526,79 @@
 <section class="section">
   <div class="page-wrap">
     <div class="gallery-filters" role="group" aria-label="Filter by packaging format">
-      <button class="gallery-chip" data-filter="all" aria-pressed="true">All <span class="chip-count">19</span></button>
-      <button class="gallery-chip" data-filter="folding-carton" aria-pressed="false">Folding carton <span class="chip-count">7</span></button>
-      <button class="gallery-chip" data-filter="window-box" aria-pressed="false">Window box <span class="chip-count">6</span></button>
-      <button class="gallery-chip" data-filter="display-tray---pdq" aria-pressed="false">Display tray / PDQ <span class="chip-count">4</span></button>
+      <button class="gallery-chip" data-filter="all" aria-pressed="true">All <span class="chip-count">26</span></button>
+      <button class="gallery-chip" data-filter="folding-carton" aria-pressed="false">Folding carton <span class="chip-count">12</span></button>
+      <button class="gallery-chip" data-filter="window-box" aria-pressed="false">Window box <span class="chip-count">5</span></button>
+      <button class="gallery-chip" data-filter="display-tray---pdq" aria-pressed="false">Display tray / PDQ <span class="chip-count">6</span></button>
       <button class="gallery-chip" data-filter="backer-card" aria-pressed="false">Backer card <span class="chip-count">1</span></button>
-      <button class="gallery-chip" data-filter="card-set" aria-pressed="false">Card set <span class="chip-count">1</span></button>
+      <button class="gallery-chip" data-filter="booklet" aria-pressed="false">Booklet <span class="chip-count">2</span></button>
     </div>
-    <p class="gallery-count" aria-live="polite" aria-atomic="true">Showing 19 items</p>
     <div class="gallery-grid" id="gallery-toy">
-      <div class="gallery-item gallery-item--wide" data-format="window-box"><img src="/images/gallery/toy/window-box_kids-toy-lineup_01.webp" alt="Kids toy boxes with clear windows in bright colors, by Sinso" width="1600" height="1066" loading="lazy"></div>
-      <div class="gallery-item gallery-item--wide" data-format="folding-carton"><img src="/images/gallery/toy/folding-carton_outdoor-game-craft-kit_01.webp" alt="Printed cartons for an outdoor game and a kids painting kit, by Sinso" width="1600" height="1066" loading="lazy"></div>
-      <div class="gallery-item" data-format="card-set"><img src="/images/gallery/toy/card-set_ring-bound-play-cards_01.webp" alt="Ring-bound printed play card sets in bold colors, by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/gift-box_premium-disney-large_027.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/gift-box_cute_021.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/stationery-box_001.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/toy/display-tray_mini-puzzle-trio_01.webp" alt="Three printed counter display trays for mini puzzles, by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/gift-box_beautiful-small_044.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/toy/custom-box_shelf-display-tray-logo_007.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/toy/gift-box_recyclable-clear-lid-accessory_005.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/toy/custom-box_brown-large-delivery_001.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/toy-box_printing-high-quality_003.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/toy/gift-box_clear-lid-home-high-quality_007.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/toy/gift-box_clear-lid-home-high-quality_009.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/toy/gift-box_recyclable-folding_010.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/toy/gift-box_safe-custom_052.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item gallery-item--wide" data-format="folding-carton"><img src="/images/gallery/toy/folding-carton_hape-racetrack-and-cooking-set_01.webp" alt="Two full-color toy cartons with product photography, by Sinso" loading="lazy"></div>
+      <div class="gallery-item gallery-item--wide" data-format="window-box"><img src="/images/gallery/toy/window-box_hape-busy-buddies-and-microscope_01.webp" alt="Two toy boxes with large die-cut windows in pink and forest green, by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/toy/gift-box_recyclable-corrugated-decor_012.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
       <div class="gallery-item" data-format="backer-card"><img src="/images/gallery/toy/backer-card_015.webp" alt="Backer card packaging by Sinso" loading="lazy"></div>
-      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/toy-box_cute-hot-logo_016.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/gift-box_premium-disney-large_027.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/gift-box_cute_021.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/toy/custom-box_shelf-display-tray-logo_007.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/toy/display-tray_mini-puzzle-trio_01.webp" alt="Three printed counter display trays for mini puzzles, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/folding-carton_lillabo-toy-cars_01.webp" alt="White toy carton with printed wooden cars and parts icons, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/folding-carton_lovevery-baby-toy-trio_01.webp" alt="Three printed baby toy cartons in soft colors, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="booklet"><img src="/images/gallery/toy/card-set_ring-bound-play-cards_01.webp" alt="Ring-bound printed play booklets in bold colors, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/folding-carton_wooden-workbench_01.webp" alt="Large illustrated carton for a wooden toy workbench, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/folding-carton_chad-valley-easel-and-puzzle_01.webp" alt="Large easel carton with rainbow star print and a small puzzle carton, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/toy/display-tray_mystery-mini-puzzles_01.webp" alt="Lilac puzzle counter display with foil stars and portrait art, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/toy/custom-box_brown-large-delivery_001.webp" alt="Display tray / PDQ packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="display-tray---pdq"><img src="/images/gallery/toy/display-tray_jadore-counter-displays_01.webp" alt="Hot pink and lime counter display trays with silver logos, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/folding-carton_puzzle-to-go_01.webp" alt="House-shaped puzzle carton with hang tab and illustrated print, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/toy/window-box_squirting-bath-toys_01.webp" alt="Cream bath-toy box with six die-cut windows, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/toy-box_printing-high-quality_003.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/toy/window-box_kids-toy-lineup_01.webp" alt="Kids toy boxes with clear windows in bright colors, by Sinso" width="1600" height="1066" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/folding-carton_outdoor-game-craft-kit_01.webp" alt="Printed cartons for an outdoor game and a kids painting kit, by Sinso" width="1600" height="1066" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/stationery-box_001.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="folding-carton"><img src="/images/gallery/toy/gift-box_beautiful-small_044.webp" alt="Folding carton packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/toy/gift-box_recyclable-clear-lid-accessory_005.webp" alt="Window box packaging by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="window-box"><img src="/images/gallery/toy/window-box_holographic-squishies_01.webp" alt="Holographic foil toy boxes with die-cut windows, by Sinso" loading="lazy"></div>
+      <div class="gallery-item" data-format="booklet"><img src="/images/gallery/toy/insert-card_magnetic-blocks-idea-booklets_01.webp" alt="Printed idea booklets and accordion-fold leaflet for magnetic toys, by Sinso" loading="lazy"></div>
     </div>
   </div>
 </section>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="lb-prev" aria-label="Previous photo">&#8249;</button>
+  <img alt="">
+  <button class="lb-next" aria-label="Next photo">&#8250;</button>
+</div>
 <script>
 (function() {
   var chips = document.querySelectorAll('.gallery-chip');
   var items = document.querySelectorAll('#gallery-toy .gallery-item');
-  var countEl = document.querySelector('.gallery-count');
+
+  /* Lightbox: click or Enter on a tile opens the full photo; arrows/Esc to navigate */
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), cur = -1, lastFocus = null;
+  function visible() { return Array.prototype.filter.call(items, function(i) { return !i.hidden; }); }
+  function show(i) {
+    var v = visible(); if (!v.length) return;
+    cur = (i + v.length) % v.length;
+    var img = v[cur].querySelector('img');
+    lbImg.src = img.src; lbImg.alt = img.alt;
+  }
+  function openLb(item) { lastFocus = item; lb.hidden = false; document.body.style.overflow = 'hidden'; show(visible().indexOf(item)); lb.querySelector('.lb-close').focus(); }
+  function closeLb() { lb.hidden = true; lbImg.src = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  items.forEach(function(item) {
+    item.tabIndex = 0; item.setAttribute('role', 'button'); item.setAttribute('aria-label', 'View larger: ' + item.querySelector('img').alt);
+    item.addEventListener('click', function() { openLb(item); });
+    item.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(item); } });
+  });
+  lb.addEventListener('click', function(e) { if (e.target === lb || e.target === lbImg) closeLb(); });
+  lb.querySelector('.lb-close').addEventListener('click', closeLb);
+  lb.querySelector('.lb-prev').addEventListener('click', function() { show(cur - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function() { show(cur + 1); });
+  document.addEventListener('keydown', function(e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);
+  });
 
   function applyFilter(filter) {
     var n = 0;
@@ -546,7 +607,6 @@
       item.hidden = !show;
       if (show) n++;
     });
-    countEl.textContent = filter === 'all' ? 'Showing ' + n + ' items' : 'Showing ' + n + ' items · ' + filter.replace(/-/g, ' ');
     chips.forEach(function(c) {
       c.setAttribute('aria-pressed', c.dataset.filter === filter ? 'true' : 'false');
     });
@@ -560,7 +620,8 @@
   });
 
   var init = new URL(location.href).searchParams.get('filter');
-  if (init) applyFilter(init);
+  var valid = Array.prototype.some.call(chips, function(c) { return c.dataset.filter === init; });
+  if (init && valid) applyFilter(init);
 })();
 </script>
 
